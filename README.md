@@ -67,33 +67,21 @@ JUSTIFICACIÓN METODOLOGICA
 | Filtro de nubes  | 30%   | Porque permite tener una buena cantidad de imágenes tanto en 2025 como en 2016 y las nubes no son lo suficientemente significativas para interferir en el análisis. |
 | Aplicación de factores de escala  | calibración según año | es necesario una calibración distinta dependiendo si la imagen es de 2022 para atrás: por desplazamiento radiométrico (offset de 1000)  |
 | Composiciones anuales  | "B02", "B03", "B04", "B08", "B11", "B12"
-índices: ndvi, 
-ndwi, mndwi
-bsi, ndmi
-  | Bandas: espectro visible, infrarrojo cercano e infrarrojo de onda corta, permiten caracterizar la vegetación, la humedad y las propiedades superficiales del suelo.
-Índices: para visualizar vegetación, superficies intervenidas, cuerpos de agua y suelo desnudo.|
+índices: ndvi, ndwi, mndwi, bsi, ndmi
+  | Bandas: espectro visible, infrarrojo cercano e infrarrojo de onda corta, permiten caracterizar la vegetación, la humedad y las propiedades superficiales del suelo. Índices: para visualizar vegetación, superficies intervenidas, cuerpos de agua y suelo desnudo.|
 | Preparar datos de referencia  |se obtiene una composición .GEOTIFF con las bandas e índices  | Esta es necesaria para posteriormente aplicarle la categorización de MapBiomas  |
 |Muestras de entrenamiento y validación  | se utilizó RandomForestClassifier |Esto porque es el mismo que ocupa MapBiomas y reduce el sobreajuste. |
 | Entrenar modelo de clasificación | muestreo aleatorio píxel a píxel  (no por bloques)
   | Toma el 20% de los píxeles de toda la imagen al azar, pero respetando la proporción original de cada categoría de MapBiomas.  |
-| Parámetros utilizados  | N° de estimadores (20)
-
-profundidad del árbol (18)
+| Parámetros utilizados  | N° de estimadores (20) profundidad del árbol (18)
 Número mínimo de píxeles requeridos para formar un nodo hoja final (10)
-
 Cantidad de bandas e índices evaluados aleatoriamente en cada división 
-
 Balance de submuestra
-
 random_state
   | Con 20 árboles, el error del modelo converge y se estabiliza.
-
 La profundidad de 18 es lo suficientemente alta para capturar relaciones no lineales complejas y para evitar que los árboles crezcan de forma infinita.
-
 con 10 píxeles, el modelo está obligado a ignorar valores atípicos 
-
-random_state: siempre se seleccionan los mismos píxeles al volver a realizar el modelo.
-  |
+random_state: siempre se seleccionan los mismos píxeles al volver a realizar el modelo|
 | Evaluar desempeño  | Positivo   | Debido a que permite clasificar con mayor fidelidad los píxeles, dotando de mayor rigurosidad al análisis.  |
 | Pipe     | \       | Character |
 | Pipe     | \       | Character |
