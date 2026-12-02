@@ -58,7 +58,82 @@ Este paso lo puede repetir con 2016 y 2025 y ver el aumento de 100 hectáreas, e
 
 JUSTIFICACIÓN METODOLOGICA
 
-| Name     | Character |
-| ---      | ---       |
-| Backtick | `         |
-| Pipe     | \|        |
+|Etapa     | Paso | Definición |justificación|
+| ---      | ---       | ---       | ---       |
+|Definir MapBiomas o WorldCover | Se usará MapBiomas como referencia de clasificación de suelos         | Se probaron ambas opciones y los que presentaron una categorización más especializada en la minería fue la MapBiomas |
+| Pipe     | \|        | Character |
+| Pipe     | \|        | Character |
+| Pipe     | \|        | Character |
+| Pipe     | \|        | Character |
+
+justificación
+Definición metodológica
+
+
+
+ 
+2016-2025
+Inicialmente se iba a realizar entre 2015 y 2025 pero para el año 2015 se encontraron únicamente 2 imágenes con poca nube en comparación con 2016 donde ya era superior a una decena y se puede hacer un análisis más complejo (cálculo según la mediana)
+Definición de coberturas a utilizar
+Arenas- relaves mineros, cuerpos de agua, vegetación
+Se determinaron estas coberturas como las más relevantes en cuanto al tema de investigación y las 3 se pueden obtener a partir de índices espectrales.
+Procesamiento de imágenes
+Definición de sensor
+Sentinel 2 
+Debido a que presenta imágenes con más resolución 10-20 mt por pixel
+Filtro de nubes
+30%
+Porque permite tener una buena cantidad de imágenes tanto en 2025 como en 2016 y las nubes no son lo suficientemente significativas para interferir en el análisis.
+Aplicación de factores de escala
+calibración según año
+es necesario una calibración distinta dependiendo si la imagen es de 2022 para atrás: por desplazamiento radiométrico (offset de 1000) 
+Composiciones anuales
+Mediante la mediana de las imágenes
+Porque así se puede obtener una imagen con las mejores condiciones y sobre todo porque es más representativa del año.
+Selección de bandas espectrales e índices 
+"B02", "B03", "B04", "B08", "B11", "B12"
+índices: ndvi, 
+ndwi, mndwi
+bsi, ndmi
+
+
+Bandas: espectro visible, infrarrojo cercano e infrarrojo de onda corta, permiten caracterizar la vegetación, la humedad y las propiedades superficiales del suelo.
+
+Índices: para visualizar vegetación, superficies intervenidas, cuerpos de agua y suelo desnudo.
+Desarrollo del modelo
+Preparar datos de referencia
+se obtiene una composición .GEOTIFF con las bandas e índices
+Esta es necesaria para posteriormente aplicarle la categorización de MapBiomas 
+Muestras de entrenamiento y validación
+se utilizó RandomForestClassifier
+
+
+Esto porque es el mismo que ocupa MapBiomas y reduce el sobreajuste.
+Entrenar modelo de clasificación
+muestreo aleatorio píxel a píxel  (no por bloques)
+
+
+Toma el 20% de los píxeles de toda la imagen al azar, pero respetando la proporción original de cada categoría de MapBiomas.
+Parámetros utilizados
+N° de estimadores (200)
+
+profundidad del árbol (18)
+Número mínimo de píxeles requeridos para formar un nodo hoja final (10)
+
+Cantidad de bandas e índices evaluados aleatoriamente en cada división 
+
+Balance de submuestra
+
+random_state
+Con 200 árboles, el error del modelo converge y se estabiliza.
+
+La profundidad de 18 es lo suficientemente alta para capturar relaciones no lineales complejas y para evitar que los árboles crezcan de forma infinita.
+
+con 10 píxeles, el modelo está obligado a ignorar valores atípicos 
+
+random_state: siempre se seleccionan los mismos píxeles al volver a realizar el modelo.
+Evaluar desempeño
+Positivo
+Debido a que permite clasificar con mayor fidelidad los píxeles, dotando de mayor rigurosidad al análisis.
+
+
