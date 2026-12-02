@@ -55,3 +55,10 @@ ahora lo trasladamos a la clasificación de MapBiomas y podemos ver el detalle d
 Al terminar de correr los comandos debería tener un grafico de la cobertura de su cuadrícula top 1 minera y un archivo excel.
 
 Este paso lo puede repetir con 2016 y 2025 y ver el aumento de 100 hectáreas, equivalentes a 1.000.000 de km cuadrados de aumento de minería únicamente en esta cuadrícula.
+
+JUSTIFICACIÓN METODOLOGICA
+
+| Name     | Character |
+| ---      | ---       |
+| Backtick | `         |
+| Pipe     | \|        |
